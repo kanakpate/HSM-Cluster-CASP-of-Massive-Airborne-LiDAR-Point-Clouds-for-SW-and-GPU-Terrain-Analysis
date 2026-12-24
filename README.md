@@ -10,7 +10,7 @@ prepared for submission to the ***ISPRS Journal of Photogrammetry and Remote Sen
 
 **Affiliation:** Research and Development Center, Dharmsinh Desai University, College Road, Nadiad, Gujarat 387001, India.
 
-**Corresponding author:** Kanak Patel (kanakpatel.rnd@ddu.ac.in)
+**Corresponding author:** Kanak Patel kanakpatel.rnd@ddu.ac.in; ORCID: (0009-0003-2765-7846)(https://orcid.org/0009-0003-2765-7846).
 
 **Himanshu S. Mazumdar:** hsmazumdar@ddu.ac.in; ORCID: [0000-0001-7561-8348](https://orcid.org/0000-0001-7561-8348)
 
