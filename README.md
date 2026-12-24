@@ -4,9 +4,15 @@ Reproducibility repository for the manuscript
 
 > **HSM-Cluster: Capacity-Aware Spatial Partitioning of Massive Airborne LiDAR Point Clouds for Single-Workstation and GPU Terrain Analysis**
 
-submitted to ***Computers & Geosciences*** (Elsevier).
+prepared for submission to the ***ISPRS Journal of Photogrammetry and Remote Sensing*** (Elsevier).
 
-**Author:** Himanshu S. Mazumdar, Dharmsinh Desai University, Nadiad, Gujarat 387001, India. ORCID: [0000-0001-7561-8348](https://orcid.org/0000-0001-7561-8348)
+**Authors:** Kanak Patel and Himanshu S. Mazumdar
+
+**Affiliation:** Research and Development Center, Dharmsinh Desai University, College Road, Nadiad, Gujarat 387001, India.
+
+**Corresponding author:** Kanak Patel (kanakpatel.rnd@ddu.ac.in)
+
+**Himanshu S. Mazumdar:** hsmazumdar@ddu.ac.in; ORCID: [0000-0001-7561-8348](https://orcid.org/0000-0001-7561-8348)
 
 ## Problem
 
@@ -23,12 +29,12 @@ Common partitioners trade one for the other. Chipper / median k-d tree splits an
 slices give equal counts but elongated tiles; Mini-Batch K-Means gives compact tiles but unbalanced
 counts, which shows up as oversized tiles, VRAM spikes and straggler latency on the GPU.
 
-**HSM-Cluster** (`MazCluster.exe`, C#) is the author's sequential-peeling spatial clustering method.
+**HSM-Cluster** (`MazCluster.exe`, C#) is a capacity-aware sequential-peeling spatial clustering method.
 After loading the points (Pass 1), its two-stage core builds an exact-capacity partition by sequential
 farthest-anchor peeling (Pass 2) and then applies at most *t* iterations of iteration-limited Lloyd-style
 centroid-nearest-point refinement initialised from that exact-capacity partition (Pass 3). Pass 3 does not
-enforce a hard capacity cap, so balance after refinement is empirical (max/mean at most 1.58 at C = 100 and
-at most 1.72 at C = 500 in the experiments). The refinement budget *t* (`hsm_t0`, `hsm_t1`, `hsm_t3`,
+enforce a hard capacity cap, so balance after refinement is empirical (reported max/mean values of at most approximately 1.58 at C = 100 and
+1.72 at C = 500 in the experiments). The refinement budget *t* (`hsm_t0`, `hsm_t1`, `hsm_t3`,
 `hsm_t10`) traces an empirical balance–halo trade-off curve: *t* = 0 keeps exact tile capacity
 (CV = 0.000, max/mean = 1.000), while larger *t* gives more compact tiles. The intended use
 is **tile once, process many**: the one-time partitioning cost is amortised over repeated
@@ -53,10 +59,10 @@ rebuilds them from the public source; see [data/README.md](data/README.md).
 (Iowa 10.0M, San Francisco 11.6M and Western Iowa 51.5M at C = 100; Iowa 10.0M and San Francisco 11.6M at
 C = 500), `hsm_t10` has a 10.0–25.6% lower 5 m Euclidean boundary halo than Chipper-inspired recursive
 spatial bisection / KD-tree and a 23.1–48.5% lower halo than Hilbert, Morton and Quadtree tilers, with
-empirical max/mean <= 1.58 at C = 100 and <= 1.72 at C = 500. At *t* = 0, HSM-Cluster keeps exact balance and
+reported max/mean values of at most approximately 1.58 at C = 100 and 1.72 at C = 500. At *t* = 0, HSM-Cluster keeps exact balance and
 cuts the 5 m halo by 11.4% versus Chipper-inspired bisection on Iowa at C = 100 and by 11.6–33.2% versus
 Hilbert and Morton, but its halo slightly exceeds Chipper-inspired bisection on San Francisco (53.58% vs 52.69%)
-and at C = 500. Partitioning is about 100x slower than bisection (598.1 s vs 5.9 s at 51.5M) and comparable to
+and at C = 500, as well as on the 51.5M-point block at C = 100 (6.50% vs 6.13%). Partitioning is about 100x slower than bisection (598.1 s vs 5.9 s at 51.5M) and comparable to
 Mini-Batch K-Means (598.1 s vs 588.5 s).
 
 Metrics: **Size CV** = coefficient of variation of tile point counts; **Max/Mean** = largest tile / mean tile;
@@ -156,7 +162,7 @@ its 5 m halo is 18% lower than Chipper / k-d tree (0.0613) and 43% lower than Hi
 
 Source: [`results/downstream_gpu_sf_11m/gpu_benchmark.md`](results/downstream_gpu_sf_11m/gpu_benchmark.md), [gpu_benchmark.csv](results/downstream_gpu_sf_11m/gpu_benchmark.csv), and the float64 seam check [seam_verification_float64.json](results/downstream_gpu_sf_11m/seam_verification_float64.json).
 
-The v1.1.0 kernel uses the true 3D (X, Y, Z) coordinates. Neighborhoods are taken from one global fixed 2D grid with cell size h = r/3 = 1.6667 m, so the 3x3 stencil reaches at most 4.714 m, inside the exact 5 m Euclidean halo. Each partition and the untiled whole-cloud reference were timed for 10 synchronized runs after warm-up; the table gives medians (IQR).
+The v1.1.0 kernel uses the true 3D (X, Y, Z) coordinates. Neighborhoods are taken from one global fixed 2D grid with cell size h = r/3 = 1.6667 m, so the 3x3 stencil reaches at most 4.714 m, inside the exact 5 m horizontal Euclidean halo. Each partition and the untiled whole-cloud reference were timed for 10 synchronized runs after warm-up; the table gives medians (IQR).
 
 | Method | Tiles | Halo (%) | Max tile+halo pts | Peak VRAM (MiB) | H2D total (MiB) | Worst tile (ms), median (IQR) | Total GPU (s), median (IQR) |
 |---|---:|---:|---:|---:|---:|---:|---:|
@@ -235,4 +241,4 @@ MIT License, see [LICENSE](LICENSE). The USGS 3DEP LiDAR data are public-domain 
 
 ## Citation
 
-See [CITATION.cff](CITATION.cff). Please cite the accompanying *Computers & Geosciences* article once published.
+Please cite Kanak Patel and Himanshu S. Mazumdar, “HSM-Cluster: Capacity-Aware Spatial Partitioning of Massive Airborne LiDAR Point Clouds for Single-Workstation and GPU Terrain Analysis,” using the final bibliographic details once published. See [CITATION.cff](CITATION.cff) for repository citation metadata.
